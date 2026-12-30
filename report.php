@@ -92,9 +92,10 @@ foreach ($DB->get_records('paygw_turmite_events', ['orderid' => $order->id], 'id
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('ordernumber', 'paygw_turmite', $order->id));
 echo html_writer::table($details);
-echo $OUTPUT->heading(get_string('paymentupdates', 'paygw_turmite'), 3);
+echo $OUTPUT->heading(get_string('paymentupdates', 'paygw_turmite'), 3, 'mt-4');
 echo $updates->data
     ? html_writer::table($updates)
     : $OUTPUT->notification(get_string('noupdates', 'paygw_turmite'), \core\output\notification::NOTIFY_INFO, false);
-echo html_writer::link(new moodle_url('/payment/gateway/turmite/report.php'), get_string('back'), ['class' => 'btn btn-secondary']);
+$back = new moodle_url('/payment/gateway/turmite/report.php');
+echo html_writer::link($back, get_string('back'), ['class' => 'btn btn-secondary mt-3']);
 echo $OUTPUT->footer();

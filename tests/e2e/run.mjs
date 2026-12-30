@@ -50,11 +50,15 @@ async function open(username, password, width = 1280, height = 900) {
   await context.route((url) => url.hostname !== 'localhost', (route) => route.abort());
   const page = await context.newPage();
   page.setDefaultTimeout(60000);
-  // A request of the login page that ends after the login would bring back the old session cookie.
-  await page.goto(`${site}/login/index.php`, { waitUntil: 'networkidle' });
-  await page.fill('#username', username);
-  await page.fill('#password', password);
-  await Promise.all([page.waitForURL((url) => !url.pathname.startsWith('/login/index')), page.click('#loginbtn')]);
+  // A request of the login page that ends after the login can bring back the old session cookie. Then log in again.
+  for (let i = 0; i < 3; i++) {
+    await page.goto(`${site}/login/index.php`, { waitUntil: 'networkidle' });
+    if (!(await page.locator('#username').count())) break;
+    await page.fill('#username', username);
+    await page.fill('#password', password);
+    await page.click('#loginbtn');
+    await page.waitForLoadState('load');
+  }
   return page;
 }
 const admin = () => open('admin', 'turmite-testbed-only', 1440);

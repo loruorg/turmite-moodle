@@ -4,6 +4,7 @@
 //   php -- course ACCOUNT COST CURRENCY   creates a user and a course that costs money
 define('CLI_SCRIPT', true);
 require('/var/www/html/config.php');
+require_once($CFG->libdir . '/ddllib.php');
 require_once($CFG->libdir . '/testing/generator/data_generator.php');
 require_once($CFG->libdir . '/testing/generator/component_generator_base.php');
 \core\session\manager::set_user(get_admin());
@@ -12,7 +13,16 @@ require_once($CFG->libdir . '/testing/generator/component_generator_base.php');
 if ($command === 'setup') {
     \core\plugininfo\enrol::enable_plugin('fee', 1);
     $account = \core_payment\helper::save_payment_account((object) ['name' => 'School account', 'idnumber' => '', 'enabled' => 1]);
-    // The test of the settings page needs the default of a site: no private hosts.
+    // All sites use one Turmite server, so each one needs its own order IDs.
+    $first = $CFG->branch * 1000;
+    if (!$DB->record_exists_select('paygw_turmite_orders', 'id >= ?', [$first])) {
+        $DB->import_record('paygw_turmite_orders', (object) [
+            'id' => $first, 'accountid' => 0, 'component' => '-', 'paymentarea' => '-', 'itemid' => 0, 'userid' => 0, 'amount' => '0',
+            'currency' => 'EUR', 'status' => 'expired', 'timecreated' => 0, 'timemodified' => 0,
+        ]);
+        $DB->get_manager()->reset_sequence(new xmldb_table('paygw_turmite_orders'));
+        $DB->delete_records('paygw_turmite_orders', ['id' => $first]);
+    }
     echo json_encode(['account' => $account->get('id'), 'gateways' => $CFG->paygw_plugins_sortorder]);
 } else {
     [, , $account, $cost, $currency] = $argv;
