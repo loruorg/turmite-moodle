@@ -18,6 +18,7 @@ namespace paygw_turmite\external;
 
 use core_external\external_api;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_turmite\external\create_invoice::class)]
 /**
  * Tests of the function that the browser calls.
  *
@@ -26,7 +27,6 @@ use core_external\external_api;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \paygw_turmite\external\create_invoice
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_turmite\external\create_invoice::class)]
 final class create_invoice_test extends \advanced_testcase {
     /** @var \stdClass Course with a price. */
     private \stdClass $paid;

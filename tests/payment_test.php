@@ -16,6 +16,7 @@
 
 namespace paygw_turmite;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_turmite\payment::class)]
 /**
  * Tests of the parser for payment updates.
  *
@@ -24,7 +25,6 @@ namespace paygw_turmite;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \paygw_turmite\payment
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_turmite\payment::class)]
 final class payment_test extends \basic_testcase {
     /**
      * An ID that is larger than an integer and small amounts keep each digit.

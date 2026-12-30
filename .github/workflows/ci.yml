@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { moodle: MOODLE_405_STABLE, php: "8.1", database: mariadb }
+          - { moodle: MOODLE_501_STABLE, php: "8.2", database: pgsql }
+          - { moodle: MOODLE_502_STABLE, php: "8.3", database: mariadb }
+          - { moodle: MOODLE_503_STABLE, php: "8.4", database: pgsql }
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "1"
+          MARIADB_CHARACTER_SET: utf8mb4
+          MARIADB_COLLATE: utf8mb4_unicode_ci
+        ports: ["3306:3306"]
+        options: --health-cmd "healthcheck.sh --connect --innodb_initialized" --health-interval 10s --health-timeout 5s --health-retries 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: plugin
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, pgsql, mysqli, intl, gd, soap, zip, sodium
+          ini-values: max_input_vars=5000
+          coverage: none
+      - name: Install moodle-plugin-ci
+        run: |
+          composer create-project -n --no-dev --prefer-dist moodlehq/moodle-plugin-ci ci ^4
+          echo "$PWD/ci/bin" >> "$GITHUB_PATH"
+          echo "$PWD/ci/vendor/bin" >> "$GITHUB_PATH"
+          sudo locale-gen en_AU.UTF-8
+      - run: moodle-plugin-ci install --plugin ./plugin --db-host=127.0.0.1
+        env:
+          DB: ${{ matrix.database }}
+          MOODLE_BRANCH: ${{ matrix.moodle }}
+      - run: moodle-plugin-ci phplint
+      - run: moodle-plugin-ci phpcs --max-warnings 0
+        if: ${{ !cancelled() }}
+      - run: moodle-plugin-ci phpdoc --max-warnings 0
+        if: ${{ !cancelled() }}
+      - run: moodle-plugin-ci validate
+        if: ${{ !cancelled() }}
+      - run: moodle-plugin-ci savepoints
+        if: ${{ !cancelled() }}
+      - run: moodle-plugin-ci mustache
+        if: ${{ !cancelled() }}
+      # The build tools of an older Moodle give other files, so the newest version checks them.
+      - run: moodle-plugin-ci grunt --max-lint-warnings 0
+        if: ${{ !cancelled() && matrix.moodle == 'MOODLE_503_STABLE' }}
+      - run: moodle-plugin-ci phpunit --fail-on-warning
+        if: ${{ !cancelled() }}
+      - run: moodle-plugin-ci behat --profile chrome
+        if: ${{ !cancelled() }}
+
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: turmite
+          path: dist/turmite.zip
+          if-no-files-found: error

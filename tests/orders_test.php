@@ -16,6 +16,9 @@
 
 namespace paygw_turmite;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_turmite\orders::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_turmite\event\invoice_failed::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_turmite\event\delivery_failed::class)]
 /**
  * Tests of the orders, from the invoice to the delivery.
  *
@@ -26,9 +29,6 @@ namespace paygw_turmite;
  * @covers     \paygw_turmite\event\invoice_failed
  * @covers     \paygw_turmite\event\delivery_failed
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_turmite\orders::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_turmite\event\invoice_failed::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_turmite\event\delivery_failed::class)]
 final class orders_test extends \advanced_testcase {
     /** @var \stdClass Course with a price. */
     private \stdClass $paid;

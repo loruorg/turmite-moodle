@@ -16,6 +16,7 @@
 
 namespace paygw_turmite;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_turmite\decision::class)]
 /**
  * Tests of the decision about a payment update.
  *
@@ -24,7 +25,6 @@ namespace paygw_turmite;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \paygw_turmite\decision
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_turmite\decision::class)]
 final class decision_test extends \basic_testcase {
     /**
      * Each case: change of the update, change of the order, seen payments, then the expected pay, status and note.

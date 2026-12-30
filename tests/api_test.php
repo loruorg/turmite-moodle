@@ -16,6 +16,8 @@
 
 namespace paygw_turmite;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_turmite\api::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_turmite\api_exception::class)]
 /**
  * Tests of the client for the merchant API.
  *
@@ -25,8 +27,6 @@ namespace paygw_turmite;
  * @covers     \paygw_turmite\api
  * @covers     \paygw_turmite\api_exception
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_turmite\api::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_turmite\api_exception::class)]
 final class api_test extends \advanced_testcase {
     /** @var string[] Settings of the gateway. */
     private const CONFIG = ['url' => 'https://pay.example.com/crypto/', 'apikey' => 'tm_test'];

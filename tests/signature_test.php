@@ -16,6 +16,7 @@
 
 namespace paygw_turmite;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_turmite\signature::class)]
 /**
  * Tests of the signature check. The signatures in the fixture come from the signing code of the Turmite server.
  *
@@ -24,7 +25,6 @@ namespace paygw_turmite;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \paygw_turmite\signature
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_turmite\signature::class)]
 final class signature_test extends \basic_testcase {
     /**
      * Signatures of the server.

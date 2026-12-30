@@ -16,6 +16,7 @@
 
 namespace paygw_turmite;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_turmite\gateway::class)]
 /**
  * Tests of the gateway class.
  *
@@ -24,7 +25,6 @@ namespace paygw_turmite;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \paygw_turmite\gateway
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_turmite\gateway::class)]
 final class gateway_test extends \advanced_testcase {
     /**
      * Moodle has a name for each currency.
