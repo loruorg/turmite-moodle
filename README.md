@@ -13,7 +13,7 @@ The plugin holds no keys and no funds. It sends requests only to your Turmite se
 
 ## Install
 
-1. Download `turmite.zip` from the [latest release](https://github.com/loruorg/turmite-moodle/releases).
+1. Download `turmite.zip` from the [latest release](https://github.com/turmitehq/turmite-moodle/releases).
 2. In Moodle, open Site administration > Plugins > Install plugins and select the zip. Or extract it to `payment/gateway/` in the Moodle folder (`public/payment/gateway/` from Moodle 5.1).
 3. Open Site administration > Payments > Payment accounts. Create an account, or use one that you have.
 4. Click "Turmite crypto payments" next to the account and fill in the settings.
@@ -55,8 +55,8 @@ The plugin saves who pays, for which item, and the payment updates. It sends the
 
 ## Test
 
-Connect Moodle to a Turmite server with `TURMITE_MODE=testnet` and pay with testnet coins. To run the tests of the plugin, see [AGENTS.md](https://github.com/loruorg/turmite-moodle/blob/main/AGENTS.md).
+Connect Moodle to a Turmite server with `TURMITE_MODE=testnet` and pay with testnet coins. To run the tests of the plugin, see [AGENTS.md](https://github.com/turmitehq/turmite-moodle/blob/main/AGENTS.md).
 
 ## License
 
-[GNU GPL v3 or later](LICENSE). The source of the server is in [loruorg/turmite](https://github.com/loruorg/turmite).
+[GNU GPL v3 or later](LICENSE). The source of the server is in [turmitehq/turmite](https://github.com/turmitehq/turmite).
